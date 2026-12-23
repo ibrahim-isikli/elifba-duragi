@@ -10,6 +10,7 @@ assert len(links) == 3, links
 body = src
 for l in links: body = body.replace(l, '')
 body = body.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '')
+body = re.sub(r'<meta name="claude:search"[^>]*>\n', '', body)
 title = re.search(r'<title>.*?</title>\n', body).group(0)
 body = body.replace(title, '')
 head = '''<!doctype html>

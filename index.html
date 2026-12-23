@@ -22,8 +22,8 @@
    ders ekranı tek büyük çini kart + altında iri cevap düğmeleri. Renkler İznik çinisinden:
    turkuaz zemin, kobalt ikinci renk, mercan kırmızısı yalnızca yanlış cevapta, sarı yıldız. */
 :root{
-  --bg:#F2F7F6; --surface:#FFFFFF; --ink:#13302F; --muted:#56716F; --line:#D4E4E1;
-  --tile:#0B7A77; --tile-ink:#FFFFFF; --tile-soft:#DCEFEC;
+  --bg:#F2F7F6; --surface:#FFFFFF; --ink:#13302F; --muted:#4C6664; --line:#D4E4E1;
+  --tile:#0B7A77; --tile-ink:#FFFFFF; --tile-soft:#DCEFEC; --tile-txt:#086360;
   --cobalt:#1F4C9E; --cobalt-soft:#E2E9F6;
   --sun:#F2B705; --sun-ink:#4D3900; --sun-soft:#FDF1C9;
   --good:#1D8A4C; --good-soft:#DDF2E4; --bad:#C2412C; --bad-soft:#FAE3DD;
@@ -35,14 +35,14 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0D1C1C; --surface:#152A2A; --ink:#E4F1EF; --muted:#9AB4B1; --line:#284341;
-  --tile:#2AB0AA; --tile-ink:#04201F; --tile-soft:#163D3B;
+  --tile:#2AB0AA; --tile-ink:#04201F; --tile-soft:#163D3B; --tile-txt:#45C9C2;
   --cobalt:#93B3F2; --cobalt-soft:#1B2B47;
   --sun:#F4C534; --sun-ink:#2B2000; --sun-soft:#3A3113;
   --good:#5FCC8C; --good-soft:#17392A; --bad:#F2896F; --bad-soft:#40241E;
   --press:#0A1616; --locked:#1B302F; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0D1C1C; --surface:#152A2A; --ink:#E4F1EF; --muted:#9AB4B1; --line:#284341;
-  --tile:#2AB0AA; --tile-ink:#04201F; --tile-soft:#163D3B;
+  --tile:#2AB0AA; --tile-ink:#04201F; --tile-soft:#163D3B; --tile-txt:#45C9C2;
   --cobalt:#93B3F2; --cobalt-soft:#1B2B47;
   --sun:#F4C534; --sun-ink:#2B2000; --sun-soft:#3A3113;
   --good:#5FCC8C; --good-soft:#17392A; --bad:#F2896F; --bad-soft:#40241E;
@@ -50,6 +50,9 @@
 
 *{box-sizing:border-box}
 html,body{height:100%}
+/* yandan kayan parçalar sayfayı genişletmesin: telefon buna bir an uzaklaşarak cevap verir ve ekran oynar */
+html{overflow-x:hidden}body{overflow-x:clip}
+button,summary,label{touch-action:manipulation}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45;
   -webkit-tap-highlight-color:transparent}
 .app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;
@@ -108,16 +111,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .note-body li{margin-bottom:6px}
 .note-body .ar{font-size:1.35em;line-height:1.5}
 .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--cobalt-soft);color:var(--cobalt)}
-.switch{display:flex;align-items:center;gap:10px;font-weight:700;margin-top:4px}
+.switch{display:flex;align-items:center;gap:10px;font-weight:700;margin-top:4px;min-height:44px}
+.note{overflow:hidden}
 .switch input{width:22px;height:22px;accent-color:var(--tile)}
 
 /* lesson */
 .lhead{display:flex;align-items:center;gap:10px;padding-block:12px}
 .lhead .ttl{flex:1;min-width:0}
-.lhead .ttl b{display:block;font-family:var(--f-ui);font-weight:800;font-size:20px;line-height:1.1}
+.lhead .ttl h1{display:block;margin:0;font-family:var(--f-ui);font-weight:800;font-size:20px;line-height:1.1}
 .lhead .ttl span{color:var(--muted);font-size:14px;font-weight:700}
 .bar{height:14px;border-radius:999px;background:var(--line);overflow:hidden;margin-bottom:14px}
-.bar i{display:block;height:100%;background:var(--tile);border-radius:999px;transition:width .3s ease-out}
+.bar i{display:block;height:100%;background:var(--tile);border-radius:999px}
 
 .tile{position:relative;background:var(--surface);border-radius:28px;padding:18px;border:3px solid var(--tile);
   box-shadow:0 8px 0 color-mix(in srgb,var(--tile) 35%,transparent);text-align:center}
@@ -126,11 +130,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .flip-hint{color:var(--muted);font-weight:700;font-size:14px}
 .cname{font-family:var(--f-ui);font-weight:800;font-size:40px;line-height:1;margin:2px 0 4px}
 .badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.badge{font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--tile-soft);color:var(--tile)}
+.badge{font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--tile-soft);color:var(--tile-txt)}
 .badge.kalin{background:var(--cobalt-soft);color:var(--cobalt)}
 .forms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;direction:rtl;margin:6px 0 12px}
 .forms div{background:var(--tile-soft);border-radius:16px;padding:4px 2px 8px;direction:ltr}
-.forms .ar{display:block;font-size:44px;line-height:1.5;color:var(--ink)}
+.forms .ar{display:block;margin-inline:-2px;font-size:44px;line-height:1.5;color:var(--ink)}
 .forms small{font-size:12px;font-weight:800;color:var(--muted)}
 .read{font-family:var(--f-ui);font-weight:800;font-size:30px;color:var(--tile)}
 .sib{display:flex;justify-content:center;gap:10px;direction:rtl;flex-wrap:wrap}
@@ -146,7 +150,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .syl button{border:0;border-radius:16px;background:var(--tile-soft);padding:0 2px 6px;direction:ltr;box-shadow:0 3px 0 var(--press)}
 .syl button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--press)}
 .syl .ar{display:block;font-size:42px;line-height:1.55}
-.syl small{font-family:var(--f-ui);font-weight:800;font-size:14px;color:var(--tile)}
+.syl small{font-family:var(--f-ui);font-weight:800;font-size:14px;color:var(--tile-txt)}
 .intro-mark{font-family:var(--f-ar);font-size:110px;line-height:1.3;color:var(--tile)}
 .lead{font-size:18px;font-weight:700;margin:4px 0 8px}
 
@@ -169,7 +173,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .q-name{font-family:var(--f-ui);font-weight:800;font-size:56px;line-height:1.1}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
 .opt{min-height:84px;border:3px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:0 5px 0 var(--press);
-  font-family:var(--f-ui);font-weight:800;font-size:28px;padding:4px;display:grid;place-items:center;transition:transform .1s ease-out}
+  font-family:var(--f-ui);font-weight:800;font-size:28px;padding:4px;display:grid;place-items:center;transition:transform .1s ease-out,background-color .3s ease-out,border-color .3s ease-out,color .3s ease-out}
 .opt .ar{font-size:62px;line-height:1.35}
 .opt:active{transform:translateY(3px);box-shadow:0 2px 0 var(--press)}
 .opt.ok{border-color:var(--good);background:var(--good-soft);color:var(--good)}
@@ -178,6 +182,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .opt:disabled{cursor:default}
 @keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
 .fb{min-height:34px;text-align:center;font-family:var(--f-ui);font-weight:800;font-size:22px;margin-top:12px}
+.q-prompt:focus,.lead:focus,h1:focus,h2:focus{outline:none}
 .fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
 
 /* result */
@@ -195,10 +200,33 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 16px;font-weight:700;font-size:15px;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media (max-width:360px){.stop:nth-child(4n+3){padding-left:52px}.opt .ar{font-size:52px}}
+/* kart düğmeleri: uzun kartta bile parmağın altında kalsın */
+.row.nav{position:sticky;bottom:0;z-index:4;background:var(--bg);margin-top:8px;padding-block:10px calc(12px + env(safe-area-inset-bottom,0px))}
+.row.skip{margin-top:2px}
+/* kısa telefonlar: dört şık da kaydırmadan görünsün */
+@media (max-height:620px) and (orientation:portrait){
+  .lhead{padding-block:8px}.bar{margin-bottom:8px}.q-prompt{margin-bottom:6px}
+  .q-card{min-height:160px;padding:12px}.q-card .glyph{line-height:1.55}
+  .opts{gap:10px;margin-top:16px}.opt{min-height:72px}.opt .ar{line-height:1.15}.fb{margin-top:8px}
+}
+/* yan tutulan telefon: soru solda, şıklar sağda */
+@media (max-height:480px) and (orientation:landscape){
+  .app{max-width:900px;padding-bottom:12px}
+  .app[data-view=quiz],.app[data-view=card]{display:grid;align-content:start;column-gap:20px}
+  .app[data-view=quiz]{grid-template:"h h" auto "b b" auto "p o" auto "c o" auto "f o" 1fr / minmax(0,1fr) minmax(0,1fr)}
+  .app[data-view=card]{grid-template:"h h" auto "b b" auto "c n" auto "c s" 1fr / minmax(0,1fr) 230px}
+  .lhead{grid-area:h;padding-block:6px}.bar{grid-area:b;height:10px;margin-bottom:8px}
+  .q-prompt{grid-area:p;font-size:18px;margin-bottom:4px}.fb{grid-area:f;margin-top:8px;font-size:19px;min-height:28px}
+  .app[data-view] .tile{grid-area:c}.app .opts{grid-area:o;margin-top:0;align-self:start}
+  .q-card{min-height:150px;padding:8px}.q-card .glyph{font-size:76px!important;line-height:1.65}.q-name{font-size:40px!important}
+  .app[data-view=card] .glyph{font-size:88px!important;line-height:1.45}
+  .row.nav{grid-area:n;top:4px;bottom:auto;margin-top:0;align-self:start}.row.skip{grid-area:s;align-self:start}
+  .result{padding-top:0}.big-stars{margin-top:14px}.big-stars svg{width:52px;height:52px}
+}
+@media (max-width:360px){.forms{gap:6px}.forms .ar{font-size:38px}.stop:nth-child(4n+3){padding-left:52px}.opt .ar{font-size:52px}}
 </style>
 
-<div class="app" id="app"></div>
+<main class="app" id="app"></main>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <div class="sr" id="live" aria-live="polite"></div>
 
@@ -317,6 +345,7 @@ const wSize=w=>{const n=[...w].filter(ch=>BYC[ch]).length;return n<=3?'clamp(84p
 const KEY='elifba-duragi-deneme-v1';
 let S={stars:{},sound:true,all:false};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object')S=Object.assign(S,s)}catch(e){}
+if(!S.stars||typeof S.stars!=='object'||Array.isArray(S.stars))S.stars={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const unlocked=i=>S.all||i===0||(S.stars[LESSONS[i-1].id]||0)>0||(S.stars[LESSONS[i].id]||0)>0;
 const totalStars=()=>Object.values(S.stars).reduce((a,b)=>a+(b||0),0);
@@ -358,16 +387,41 @@ const I={
  mute:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>',
  next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
 };
-const starRow=(n,cls='stars')=>`<div class="${cls}" aria-label="${n} yıldız">${[0,1,2].map(i=>I.star.replace('<svg','<svg class="'+(i<n?'on':'')+'"')).join('')}</div>`;
+const starRow=(n,cls='stars')=>`<div class="${cls}" role="img" aria-label="${n} yıldız">${[0,1,2].map(i=>I.star.replace('<svg','<svg class="'+(i<n?'on':'')+'"')).join('')}</div>`;
 const soundBtn=()=>`<button class="icon-btn" data-act="sound" aria-label="${S.sound?'Sesi kapat':'Sesi aç'}">${S.sound?I.spk:I.mute}</button>`;
 
+/* ---------- yumuşak geçiş ---------- */
+// Ekran her zaman hemen çizilir, hareket yalnızca üstüne biner: hızlı dokunuş hiçbir zaman kaybolmaz.
+const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EASE='cubic-bezier(.2,.7,.2,1)';
+function soft(el,x,y,ms,delay){if(!el||still()||!el.animate)return;el.animate([{opacity:0,transform:`translate(${x}px,${y}px)`},{opacity:1,transform:'none'}],{duration:ms||480,delay:delay||0,easing:EASE,fill:'backwards'})}
+function draw(html,view,kind){
+  const f=document.activeElement,had=!!f&&app.contains(f),act=f&&f.dataset?f.dataset.act:'',i=f&&f.dataset?f.dataset.i:'',bar=app.querySelector('.bar i'),w0=bar?bar.style.width:'0%';
+  app.innerHTML=html;app.dataset.view=view;
+  // klavye ve ekran okuyucu yerini kaybetmesin
+  if(had&&kind!=='none'){let t=null;
+    if(view==='card')t=app.querySelector(`[data-act="${act}"]:not(:disabled)`)||app.querySelector('.nav .primary,.nav .sun');
+    else if(view==='home')t=act==='home'||draw.from!=null?app.querySelector(`.node[data-i="${draw.from}"]`):null;
+    else t=app.querySelector(view==='quiz'?'.q-prompt':'h2');
+    if(t){if(!t.matches('button'))t.tabIndex=-1;t.focus({preventScroll:true})}}
+  if(still())return;
+  const nb=app.querySelector('.bar i');if(nb&&nb.animate&&w0!==nb.style.width)nb.animate([{width:w0},{width:nb.style.width}],{duration:480,easing:EASE});
+  const tile=app.querySelector('.tile');
+  if(kind==='fwd'||kind==='back')soft(tile,kind==='fwd'?40:-40,0);
+  else if(kind==='flip'){[...tile.children].forEach((c,k)=>k&&soft(c,0,10,420,k*30))}
+  else if(kind==='q'){soft(app.querySelector('.q-prompt'),30,0);soft(tile,40,0);soft(app.querySelector('.opts'),40,0,480,40)}
+  else if(kind==='open'){[...app.children].forEach((c,k)=>k&&soft(c,30,0,480,k*20))}
+  else if(kind==='home'){app.querySelectorAll('.hello,.hello-sub,.path,.note').forEach(c=>soft(c,-24,0))}
+  else if(kind==='path')app.querySelectorAll('.node,.stop-txt').forEach(c=>soft(c,0,0,420));
+  else if(kind==='res')[...app.children].forEach((c,k)=>k&&soft(c,0,14,480,k*60));
+}
 /* ---------- ana ekran ---------- */
-function home(){
+function home(kind){
   const nextIdx=LESSONS.findIndex((l,i)=>unlocked(i)&&!S.stars[l.id]);
-  app.innerHTML=`
+  draw(`
   <header class="top">
     <div class="brand"><div class="mark" aria-hidden="true"><span>ب</span></div><div><h1>Elifba Durağı</h1><small>Deneme sürümü</small></div></div>
-    <div class="pill" aria-label="Toplam ${totalStars()} yıldız">${I.star}${totalStars()}</div>
+    <div class="pill" role="img" aria-label="Toplam ${totalStars()} yıldız">${I.star}${totalStars()}</div>
     ${soundBtn()}
   </header>
   <p class="hello">Selam! Bugün hangi durağa gidelim?</p>
@@ -398,15 +452,16 @@ function home(){
       <label class="switch"><input type="checkbox" id="all" ${S.all?'checked':''}> Bütün durakları aç (deneme için)</label>
       <div class="row" id="resetrow" style="margin-top:14px"><button class="btn" data-act="reset1">İlerlemeyi sıfırla</button></div>
     </div>
-  </details>`;
+  </details>`,'home',kind||'none');
 }
 
 /* ---------- ders ---------- */
 let D=null; // {li, phase:'cards'|'quiz'|'result', cards, ci, flipped, qs, qi, mistakes, answered}
+let nextT=0; // sıradaki soruyu açan zamanlayıcı: ekrandan çıkınca iptal edilir
 function openLesson(i){
-  const L=LESSONS[i];
+  clearTimeout(nextT);const L=LESSONS[i];
   D={li:i,phase:'cards',cards:buildCards(L),ci:0,flipped:false};
-  lesson();
+  draw.from=i;lesson('open');
 }
 function buildCards(L){
   if(L.type==='letters')return L.set.map(i=>({k:'letter',l:LETTERS[i]}));
@@ -514,29 +569,29 @@ function cardHTML(c){
   if(c.k==='sylgrid')return `<div class="tile"><p class="lead">Hepsi bir arada! Dokun, dinle.</p>
       <div class="syl">${LETTERS.map(l=>{const s=l.c+HAREKE[c.h].m;return `<button data-act="say" data-t="${s}" data-l="ar" aria-label="${reading(l,c.h)}"><span class="ar" lang="ar">${s}</span><small>${reading(l,c.h)}</small></button>`}).join('')}</div></div>`;
 }
-function lesson(){
+function lesson(kind){
   const L=LESSONS[D.li];
   if(D.phase==='result')return result();
   const head=`<header class="lhead"><button class="icon-btn" data-act="home" aria-label="Yola dön">${I.back}</button>
-    <div class="ttl"><b>${L.t}</b><span>${D.phase==='cards'?'Tanış':'Oyna'}</span></div>${soundBtn()}</header>`;
+    <div class="ttl"><h1>${L.t}</h1><span>${D.phase==='cards'?'Tanış':'Oyna'}</span></div>${soundBtn()}</header>`;
   if(D.phase==='cards'){
     const n=D.cards.length,last=D.ci===n-1;
-    app.innerHTML=head+`<div class="bar" aria-hidden="true"><i style="width:${(D.ci+1)/n*100}%"></i></div>
+    draw(head+`<div class="bar" aria-hidden="true"><i style="width:${(D.ci+1)/n*100}%"></i></div>
       ${cardHTML(D.cards[D.ci])}
-      <div class="row">
+      <div class="row nav">
         <button class="btn" data-act="prev" ${D.ci?'':'disabled'} aria-label="Önceki">${I.back}</button>
         ${last?`<button class="btn sun" data-act="play" style="flex:3">Oyuna geç ${I.next}</button>`:`<button class="btn primary" data-act="nextc" style="flex:3">Sonraki ${I.next}</button>`}
       </div>
-      ${last?'':`<div class="row" style="margin-top:12px"><button class="btn" data-act="play">Kartları atla, oyna</button></div>`}`;
+      ${last?'':`<div class="row skip"><button class="btn" data-act="play">Kartları atla, oyna</button></div>`}`,'card',kind);
     return;
   }
   const q=D.qs[D.qi];
-  app.innerHTML=head+`<div class="bar" aria-hidden="true"><i style="width:${D.done/D.goal*100}%"></i></div>
+  draw(head+`<div class="bar" aria-hidden="true"><i style="width:${D.done/D.goal*100}%"></i></div>
     <p class="q-prompt">${q.prompt}</p>
     <div class="tile q-card">${q.show}</div>
     <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-act="ans" data-i="${i}" aria-label="${o.label}">${o.html}</button>`).join('')}</div>
-    <div class="fb" id="fb"></div>`;
-  if(q.auto)setTimeout(()=>say(q.auto[0],q.auto[1],true),250);
+    <div class="fb" id="fb"></div>`,'quiz',kind);
+  if(q.auto){const me=D,n=D.qi;setTimeout(()=>{if(D===me&&D.qi===n&&D.phase==='quiz')say(q.auto[0],q.auto[1],true)},250)}
 }
 
 /* ---------- oyun soruları ---------- */
@@ -605,7 +660,7 @@ function buildQuiz(L){
   else{const hasAr=!!voiceFor('ar');qs=pick(LETTERS,8).map((l,i)=>hasAr&&i%3===2?qHear(l,L.h):qRead(l,L.h))}
   return qs;
 }
-function startQuiz(){D.phase='quiz';D.qs=buildQuiz(LESSONS[D.li]);D.qi=0;D.goal=D.qs.length;D.done=0;D.mistakes=0;D.answered=false;lesson()}
+function startQuiz(){clearTimeout(nextT);D.phase='quiz';D.qs=buildQuiz(LESSONS[D.li]);D.qi=0;D.goal=D.qs.length;D.done=0;D.mistakes=0;D.answered=false;lesson('q')}
 const PRAISE=['Aferin!','Harika!','Süpersin!','Çok güzel!','Maşallah!'];
 function answer(i){
   if(D.answered)return;D.answered=true;
@@ -615,17 +670,18 @@ function answer(i){
   if(ok){btns[i].classList.add('ok');fb.className='fb ok';fb.textContent=PRAISE[Math.random()*PRAISE.length|0];sfx(true);D.done++;live('Doğru! '+fb.textContent)}
   else{btns[i].classList.add('no');const ri=q.opts.findIndex(x=>x.key===q.ans);btns[ri].classList.add('ok');fb.className='fb no';fb.textContent='Doğrusu: '+q.tell;sfx(false);D.mistakes++;
     live('Doğrusu '+q.tell);if(D.qs.length<D.goal+4)D.qs.push(Object.assign({},q,{opts:shuffle(q.opts)}));}
-  setTimeout(()=>{D.qi++;D.answered=false;
+  soft(fb,0,8,360);
+  nextT=setTimeout(()=>{D.qi++;D.answered=false;
     if(D.qi>=D.qs.length){const st=D.mistakes<=1?3:D.mistakes<=3?2:1;D.got=st;const id=LESSONS[D.li].id;S.stars[id]=Math.max(S.stars[id]||0,st);save();D.phase='result'}
-    lesson()},ok?900:1700);
+    lesson('q')},ok?900:1700);
 }
 function result(){
   const L=LESSONS[D.li],nx=D.li+1<LESSONS.length?D.li+1:-1,st=D.got;
   const msg=st===3?'Muhteşem, hiç zorlanmadın!':st===2?'Çok iyi gidiyorsun!':'Güzel başlangıç! Bir daha oynarsan daha çok yıldız kazanırsın.';
-  app.innerHTML=`<header class="lhead"><button class="icon-btn" data-act="home" aria-label="Yola dön">${I.back}</button><div class="ttl"><b>${L.t}</b><span>Bitti</span></div>${soundBtn()}</header>
+  draw(`<header class="lhead"><button class="icon-btn" data-act="home" aria-label="Yola dön">${I.back}</button><div class="ttl"><h1>${L.t}</h1><span>Bitti</span></div>${soundBtn()}</header>
   <div class="result">${starRow(st,'big-stars')}<h2>${st} yıldız!</h2><p>${msg}</p></div>
   <div class="row" style="margin-top:30px">${nx>=0?`<button class="btn primary" data-act="open" data-i="${nx}">Sonraki durak ${I.next}</button>`:''}</div>
-  <div class="row"><button class="btn" data-act="again">Tekrar oyna</button><button class="btn" data-act="home">Yola dön</button></div>`;
+  <div class="row"><button class="btn" data-act="again">Tekrar oyna</button><button class="btn" data-act="home">Yola dön</button></div>`,'result','res');
   sfx(true);live(st+' yıldız kazandın');
 }
 
@@ -633,21 +689,35 @@ function result(){
 app.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
   if(a==='open'){const i=+b.dataset.i;if(!unlocked(i)){toast('Bu durak, önceki durağı bitirince açılır.');return}openLesson(i);window.scrollTo(0,0)}
-  else if(a==='home'){try{speechSynthesis.cancel()}catch(x){}D=null;home();window.scrollTo(0,0)}
-  else if(a==='sound'){S.sound=!S.sound;save();if(!S.sound)try{speechSynthesis.cancel()}catch(x){}b.outerHTML=soundBtn()}
-  else if(a==='flip'){D.flipped=true;lesson()}
-  else if(a==='nextc'){D.ci++;D.flipped=false;lesson()}
-  else if(a==='prev'){D.ci--;D.flipped=false;lesson()}
+  else if(a==='home'){clearTimeout(nextT);try{speechSynthesis.cancel()}catch(x){}D=null;home('home');toStop(draw.from)}
+  else if(a==='sound'){S.sound=!S.sound;save();if(!S.sound)try{speechSynthesis.cancel()}catch(x){}b.innerHTML=S.sound?I.spk:I.mute;b.setAttribute('aria-label',S.sound?'Sesi kapat':'Sesi aç');soft(b.firstChild,0,0,300)}
+  else if(a==='flip'){D.flipped=true;lesson('flip')}
+  else if(a==='nextc'){D.ci++;D.flipped=false;lesson('fwd');cardTop()}
+  else if(a==='prev'){D.ci--;D.flipped=false;lesson('back');cardTop()}
   else if(a==='play'){startQuiz();window.scrollTo(0,0)}
   else if(a==='ans')answer(+b.dataset.i);
-  else if(a==='again'){startQuiz()}
+  else if(a==='again'){startQuiz();window.scrollTo(0,0)}
   else if(a==='say')say(b.dataset.t,b.dataset.l);
-  else if(a==='reset1'){$('#resetrow').innerHTML=`<p style="margin:0;flex-basis:100%;font-weight:700">Bütün yıldızlar silinecek. Emin misin?</p><button class="btn" data-act="reset0">Vazgeç</button><button class="btn primary" data-act="reset2">Evet, sıfırla</button>`;$('#resetrow').style.flexWrap='wrap'}
-  else if(a==='reset0'){home();document.querySelector('.note').open=true}
-  else if(a==='reset2'){S.stars={};save();home();document.querySelector('.note').open=true;toast('İlerleme sıfırlandı.')}
+  else if(a==='reset1'){$('#resetrow').innerHTML=`<p style="margin:0;flex-basis:100%;font-weight:700">Bütün yıldızlar silinecek. Emin misin?</p><button class="btn" data-act="reset0">Vazgeç</button><button class="btn primary" data-act="reset2">Evet, sıfırla</button>`;$('#resetrow').style.flexWrap='wrap';soft($('#resetrow'),0,10,360);$('#resetrow button').focus({preventScroll:true})}
+  else if(a==='reset0'){$('#resetrow').innerHTML='<button class="btn" data-act="reset1">İlerlemeyi sıfırla</button>';soft($('#resetrow'),0,10,360);$('#resetrow button').focus({preventScroll:true})}
+  else if(a==='reset2'){S.stars={};save();home('path');document.querySelector('.note').open=true;toast('İlerleme sıfırlandı.')}
 });
-app.addEventListener('change',e=>{if(e.target.id==='all'){S.all=e.target.checked;save();home();document.querySelector('.note').open=true}});
+app.addEventListener('change',e=>{if(e.target.id==='all'){S.all=e.target.checked;save();home('path');document.querySelector('.note').open=true;$('#all').focus({preventScroll:true})}});
+// not kutusu açılırken de kapanırken de yavaşça katlanır
+let noteA=null;
+app.addEventListener('click',e=>{const sm=e.target.closest('.note summary');if(!sm||still())return;e.preventDefault();
+  const n=sm.parentElement,h0=n.offsetHeight;if(noteA){const w=noteA;noteA=null;w.cancel()}
+  const opening=!n.open||n.dataset.closing==='1';delete n.dataset.closing;n.open=true;const full=n.offsetHeight,shut=sm.offsetHeight+n.offsetHeight-n.clientHeight;
+  if(!opening)n.dataset.closing='1';
+  const a=noteA=n.animate([{height:h0+'px'},{height:(opening?full:shut)+'px'}],{duration:opening?480:600,easing:'cubic-bezier(.45,0,.55,1)'});
+  a.onfinish=()=>{if(noteA!==a)return;noteA=null;if(!opening){delete n.dataset.closing;n.open=false}}});
+// karttan karta geçerken kartın başı görünsün
+function cardTop(){const t=app.querySelector('.tile').getBoundingClientRect().top;if(t<0)window.scrollTo(0,0)}
+// yola dönünce çocuk kaldığı durağı görsün, en başa atılmasın
+function toStop(i){const n=app.querySelector(`.node[data-i="${i}"]`);if(!n){window.scrollTo(0,0);return}window.scrollTo(0,Math.max(0,n.getBoundingClientRect().top+scrollY-innerHeight/2+38))}
 home();
+// ilerlemesi olan çocuk uygulamayı açınca sıradaki durağı görsün
+{const n=app.querySelector('.stop.next .node');if(n&&totalStars()&&n.getBoundingClientRect().bottom>innerHeight-20)toStop(n.dataset.i)}
 </script>
 
 <script>
