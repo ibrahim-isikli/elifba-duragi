@@ -344,9 +344,14 @@ const wSize=w=>{const n=[...w].filter(ch=>BYC[ch]).length;return n<=3?'clamp(84p
 /* ---------- durum ---------- */
 const KEY='elifba-duragi-deneme-v1';
 let S={stars:{},sound:true,all:false};
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object')S=Object.assign(S,s)}catch(e){}
-if(!S.stars||typeof S.stars!=='object'||Array.isArray(S.stars))S.stars={};
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let lastRaw=null;
+/* uygulama iki pencerede açıksa diğerinin kaydettiği yıldızları al; yoksa eski kopya yenisinin üstüne yazar */
+function syncIn(){let raw=null;try{raw=localStorage.getItem(KEY);if(!raw||raw===lastRaw)return false;const s=JSON.parse(raw);if(!s||typeof s!=='object')return false;lastRaw=raw;S=Object.assign({stars:{},sound:true,all:false},s)}catch(e){return false}
+  if(!S.stars||typeof S.stars!=='object'||Array.isArray(S.stars))S.stars={};return true}
+syncIn();
+for(const t of ['click','keydown','change'])document.addEventListener(t,()=>{syncIn()},true);
+addEventListener('storage',e=>{if(e.key===KEY)syncIn()});
+function save(){try{const j=JSON.stringify(S);localStorage.setItem(KEY,j);lastRaw=j}catch(e){}}
 const unlocked=i=>S.all||i===0||(S.stars[LESSONS[i-1].id]||0)>0||(S.stars[LESSONS[i].id]||0)>0;
 const totalStars=()=>Object.values(S.stars).reduce((a,b)=>a+(b||0),0);
 
